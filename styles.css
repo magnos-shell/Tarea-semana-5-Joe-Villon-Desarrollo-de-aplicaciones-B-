@@ -1,33 +1,232 @@
-body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
-.container { max-width: 900px; margin: auto; text-align: center; }
-
-.controls { margin-bottom: 20px; }
-input { padding: 8px; width: 300px; }
-button { padding: 8px 15px; cursor: pointer; }
-.danger { background-color: #ff4d4d; color: white; border: none; }
-
-/* Estilo de la Galería */
-.gallery-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-    padding: 20px;
-    background: white;
-    border-radius: 8px;
+:root {
+    --primary: #00f260;
+    --error: #ff4b2b;
+    --glass: rgba(255, 255, 255, 0.1);
+    --text: #ffffff;
+    --bg-gradient: linear-gradient(45deg, #050a19, #182848);
 }
 
-.gallery-container img {
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text);
+}
+
+/* Efecto Glassmorphism */
+.glass-container {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    width: 380px;
+    position: relative;
+    z-index: 10;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+/* Barra de Progreso Superior */
+.progress-container {
     width: 100%;
-    height: 200px;
-    object-fit: cover; /* Mantiene la proporción de la imagen */
-    border-radius: 5px;
-    cursor: pointer;
-    transition: transform 0.2s;
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
 }
 
-/* Clase para la imagen seleccionada */
-.selected {
-    border: 5px solid #007bff;
-    box-shadow: 0px 0px 15px rgba(0, 123, 255, 0.7);
-    transform: scale(1.05);
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.progress-text {
+    text-align: right;
+    font-size: 0.7rem;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+/* Inputs y Etiquetas Flotantes */
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 40px;
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 1rem;
+    border-radius: 4px;
+    outline: none;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group label {
+    position: absolute;
+    left: 40px;
+    top: 12px;
+    pointer-events: none;
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+/* Animación del Label cuando escribes */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: -20px;
+    left: 0;
+    font-size: 0.8rem;
+    color: var(--primary);
+    opacity: 1;
+}
+
+.input-group input:focus {
+    border-bottom-color: var(--primary);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Iconos */
+.input-icon {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    color: rgba(255,255,255,0.5);
+}
+
+.status-icon {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    visibility: hidden;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+}
+
+/* Estados de validación */
+input.valid {
+    border-bottom-color: var(--primary) !important;
+}
+
+input.invalid {
+    border-bottom-color: var(--error) !important;
+    animation: shake 0.3s;
+}
+
+.status-icon.valid {
+    visibility: visible;
+    color: var(--primary);
+}
+
+.status-icon.invalid {
+    visibility: visible;
+    color: var(--error);
+    transform: rotate(45deg); /* Convierte el check en una X */
+}
+
+/* Medidor de Fuerza de Password */
+.strength-meter {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    margin-top: 5px;
+    width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.error-msg {
+    font-size: 0.75rem;
+    color: var(--error);
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+}
+
+/* Botones */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 2rem;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.btn-glow {
+    flex: 2;
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 242, 96, 0.4);
+}
+
+.btn-glow:disabled {
+    background: #555;
+    box-shadow: none;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.btn-glow:not(:disabled):hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(0, 242, 96, 0.6);
+}
+
+.btn-ghost {
+    flex: 1;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+}
+
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Animación de error */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
 }

@@ -3,22 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galería Interactiva JS</title>
+    <title>Registro Dinámico - Neon Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    
+    <div class="background-shapes"></div>
 
-    <div class="container">
-        <h1>Mi Galería Interactiva</h1>
-        
-        <div class="controls">
-            <input type="url" id="image-url" placeholder="Pega la URL de tu imagen aquí...">
-            <button id="add-btn">Agregar Imagen</button>
-            <button id="delete-btn" class="danger">Eliminar Seleccionada</button>
+    <div class="glass-container">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
         </div>
+        <p class="progress-text">Progreso del registro</p>
 
-        <div id="gallery" class="gallery-container">
+        <form id="registroForm">
+            <h2>Crear Cuenta</h2>
+            
+            <div class="input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="nombre" placeholder=" " autocomplete="off">
+                <label for="nombre">Nombre de Usuario</label>
+                <i class="fas fa-check-circle status-icon" id="iconNombre"></i>
+                <span class="error-msg" id="errorNombre"></span>
             </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" placeholder=" " autocomplete="off">
+                <label for="email">Correo Electrónico</label>
+                <i class="fas fa-check-circle status-icon" id="iconEmail"></i>
+                <span class="error-msg" id="errorEmail"></span>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="password" placeholder=" " autocomplete="off">
+                <label for="password">Contraseña</label>
+                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                <span class="error-msg" id="errorPassword"></span>
+                <div class="strength-meter"><div class="strength-bar" id="strengthBar"></div></div>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="confirmPassword" placeholder=" " autocomplete="off">
+                <label for="confirmPassword">Confirmar Contraseña</label>
+                <i class="fas fa-check-circle status-icon" id="iconConfirmPassword"></i>
+                <span class="error-msg" id="errorConfirmPassword"></span>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-calendar-alt input-icon"></i>
+                <input type="number" id="edad" placeholder=" " autocomplete="off">
+                <label for="edad">Edad</label>
+                <i class="fas fa-check-circle status-icon" id="iconEdad"></i>
+                <span class="error-msg" id="errorEdad"></span>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="btnSubmit" class="btn-glow" disabled>Registrarme <i class="fas fa-arrow-right"></i></button>
+                <button type="reset" id="btnReset" class="btn-ghost">Reiniciar</button>
+            </div>
+        </form>
     </div>
 
     <script src="script.js"></script>
